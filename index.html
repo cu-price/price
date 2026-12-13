@@ -2,28 +2,47 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CU 양산어곡점 가격</title>
 <style>
-html,body{margin:0;height:100%;background:#fff;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:#111}
-.wrap{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 20px;box-sizing:border-box;text-align:center}
-.store{font-size:16px;color:#652c90;font-weight:800;margin-bottom:28px}
-.img{width:min(70vw,260px);height:min(70vw,260px);object-fit:contain;margin-bottom:20px}
-.name{font-size:30px;font-weight:800;line-height:1.3;word-break:keep-all;margin-bottom:18px}
-.price{font-size:68px;font-weight:900;color:#d4111b;line-height:1}
-.price small{font-size:32px;margin-left:4px}
-.evt{display:inline-block;margin-top:22px;padding:10px 22px;border-radius:999px;background:#ffe14d;color:#111;font-size:26px;font-weight:900}
-.evt small{display:block;font-size:14px;font-weight:700;margin-top:2px}
-.note{margin-top:40px;font-size:14px;color:#666;line-height:1.6}
+html,body{margin:0;height:100%;background:#f2f2f2;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:#111}
+.wrap{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 16px;box-sizing:border-box}
+.store{font-size:15px;color:#652c90;font-weight:800;margin-bottom:16px}
+.card{width:min(92vw,380px);background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.08);border:3px solid var(--k,#652c90)}
+.head{display:flex;align-items:stretch;background:#fff}
+.tag{background:var(--k);color:#fff;font-size:64px;font-weight:900;line-height:1;padding:14px 22px 12px 18px;border-bottom-right-radius:22px;letter-spacing:-2px}
+.date{flex:1;display:flex;align-items:flex-start;justify-content:flex-end;padding:14px 16px 0 8px;font-size:22px;font-weight:900;color:#111;background:linear-gradient(var(--k) 0 0) top/100% 8px no-repeat}
+.plain .head{display:none}
+.body{padding:18px 18px 20px;text-align:center}
+.img{width:62%;max-width:220px;aspect-ratio:1;object-fit:contain;display:none;margin:0 auto 10px}
+.name{font-size:26px;font-weight:800;line-height:1.3;word-break:keep-all}
+.price{margin-top:14px;font-size:58px;font-weight:900;color:#e0141e;line-height:1;letter-spacing:-1px}
+.price small{font-size:28px;margin-left:2px}
+.price .each{font-size:28px;margin-right:6px}
+.note{margin-top:18px;font-size:13px;color:#777}
 </style></head><body><div class="wrap">
 <div class="store">CU 양산어곡점</div>
-<img class="img" id="im" alt="" style="display:none">
-<div class="name" id="n"></div>
-<div class="price" id="p"></div>
-<div id="e"></div>
+<div class="card plain" id="card">
+ <div class="head"><div class="tag" id="tag"></div><div class="date" id="date"></div></div>
+ <div class="body"><img class="img" id="im" alt=""><div class="name" id="n"></div><div class="price" id="p"></div></div>
+</div>
 <div class="note" id="note">계산대 가격이 우선합니다</div>
 </div>
 <script>
 var UPDATED="2026-12-13";
-var P={"8801069174020": ["17차P500ml", 2400, "2+1", "12.31"], "4901085003800": ["오이오차녹차P500", 2500], "8801392191404": ["스모킥닭다리내슈빌100", 9900, "1+1", "12.31"], "8805684014235": ["해장파스타", 4200, "2+1", "12.31"], "8801119746412": ["테라앤참이슬캔485ml", 3100]};
+var P={"8801069174020": ["17차P500ml", 2400, "2+1", "12.1~12.31"], "4901085003800": ["오이오차녹차P500", 2500], "8801392191404": ["스모킥닭다리내슈빌100", 9900, "1+1", "12.9~12.31"], "8805684014235": ["해장파스타", 4200, "2+1", "12.1~12.31"], "8801119746412": ["테라앤참이슬캔485ml", 3100]};
 var c=(location.search.match(/c=(\d+)/)||[])[1]||(location.hash.match(/(\d{8,14})/)||[])[1];
-if(c&&P[c]){document.getElementById('n').textContent=P[c][0];document.getElementById('p').innerHTML=P[c][1].toLocaleString('ko-KR')+'<small>원</small>';document.title=P[c][0];if(P[c][2]){document.getElementById('e').innerHTML='<div class="evt">'+P[c][2]+' 행사 중<small>'+P[c][3]+'까지</small></div>';}var im=document.getElementById('im');im.onload=function(){im.style.display='block'};im.onerror=function(){im.style.display='none'};im.src='https://store.bgfretail.com/bizfiles/common/images/item/m/'+c+'_M.jpg';}
-else{document.getElementById('n').textContent='상품 정보를 찾을 수 없어요';document.getElementById('note').textContent='계산대에 문의해 주세요';}
+var card=document.getElementById('card');
+if(c&&P[c]){
+ var d=P[c];
+ document.getElementById('n').textContent=d[0];document.title=d[0];
+ var pr=d[1].toLocaleString('ko-KR')+'<small>원</small>';
+ if(d[2]){
+  card.classList.remove('plain');
+  card.style.setProperty('--k', d[2]=='1+1'?'#d7141c':'#1d7a3b');
+  document.getElementById('tag').textContent=d[2];
+  document.getElementById('date').textContent=d[3];
+  if(d[2]=='2+1') pr='<span class="each">각</span>'+pr;
+ }
+ document.getElementById('p').innerHTML=pr;
+ var im=document.getElementById('im');im.onload=function(){im.style.display='block'};im.onerror=function(){im.style.display='none'};
+ im.src='https://store.bgfretail.com/bizfiles/common/images/item/m/'+c+'_M.jpg';
+}else{document.getElementById('n').textContent='상품 정보를 찾을 수 없어요';document.getElementById('note').textContent='계산대에 문의해 주세요';}
 </script></body></html>
