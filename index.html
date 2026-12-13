@@ -5,12 +5,14 @@
 html,body{margin:0;height:100%;background:#fff;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:#111}
 .wrap{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 20px;box-sizing:border-box;text-align:center}
 .store{font-size:16px;color:#652c90;font-weight:800;margin-bottom:28px}
+.img{width:min(70vw,260px);height:min(70vw,260px);object-fit:contain;margin-bottom:20px}
 .name{font-size:30px;font-weight:800;line-height:1.3;word-break:keep-all;margin-bottom:18px}
 .price{font-size:68px;font-weight:900;color:#d4111b;line-height:1}
 .price small{font-size:32px;margin-left:4px}
 .note{margin-top:40px;font-size:14px;color:#666;line-height:1.6}
 </style></head><body><div class="wrap">
 <div class="store">CU 양산어곡점</div>
+<img class="img" id="im" alt="" style="display:none">
 <div class="name" id="n"></div>
 <div class="price" id="p"></div>
 <div class="note" id="note">행사 상품은 행사 쇼카드를 확인해 주세요<br>계산대 가격이 우선합니다</div>
@@ -19,6 +21,6 @@ html,body{margin:0;height:100%;background:#fff;font-family:-apple-system,"Apple 
 var UPDATED="2026-12-13";
 var P={"8801069174020": ["17차P500ml", 2400], "4901085003800": ["오이오차녹차P500", 2500], "8801392191404": ["스모킥닭다리내슈빌100", 9900], "8805684014235": ["해장파스타", 4200], "8801119746412": ["테라앤참이슬캔485ml", 3100]};
 var c=(location.search.match(/c=(\d+)/)||[])[1]||(location.hash.match(/(\d{8,14})/)||[])[1];
-if(c&&P[c]){document.getElementById('n').textContent=P[c][0];document.getElementById('p').innerHTML=P[c][1].toLocaleString('ko-KR')+'<small>원</small>';document.title=P[c][0];}
+if(c&&P[c]){document.getElementById('n').textContent=P[c][0];document.getElementById('p').innerHTML=P[c][1].toLocaleString('ko-KR')+'<small>원</small>';document.title=P[c][0];var im=document.getElementById('im');im.onload=function(){im.style.display='block'};im.onerror=function(){im.style.display='none'};im.src='https://store.bgfretail.com/bizfiles/common/images/item/m/'+c+'_M.jpg';}
 else{document.getElementById('n').textContent='상품 정보를 찾을 수 없어요';document.getElementById('note').textContent='계산대에 문의해 주세요';}
 </script></body></html>
