@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CU 양산어곡점 안내</title>
+<style>body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#f2f2f2;display:flex;align-items:center;justify-content:center;min-height:100vh;text-align:center}
+.b{background:#fff;border:3px solid #652c90;border-radius:20px;padding:28px 24px;max-width:320px}.s{color:#652c90;font-weight:800;font-size:14px;margin-bottom:10px}
+h1{font-size:22px;margin:0 0 6px}p{margin:0;color:#555;font-size:14px}a{display:inline-block;margin-top:16px;padding:12px 18px;border-radius:12px;background:#652c90;color:#fff;font-weight:800;text-decoration:none}</style></head>
+<body><div class="b"><div class="s">CU 양산어곡점</div><h1 id="t">안내 페이지로 이동 중…</h1><p id="e">Opening guide…</p><a id="a" href="#" style="display:none">바로 가기 / Open</a></div>
+<script>
+var GO={
+ "deals":["CU행사상품 안내","CU Deals Guide","https://cu-deals-guide.ovalporpoise64.chatgpt.site/"],
+ "ramen":["즉석라면조리기 사용방법","How to Use the Instant Ramen Cooker","https://cu-ramyeon-guide.aglowdish32.chatgpt.site/"],
+ "recipe":["K-편의점 레시피","K-Convenience Store Recipes","https://cu-buldak-risotto-recipe.choicemyna2048.chatgpt.site/"]
+};
+var k=(location.search.match(/k=([a-z]+)/)||[])[1];
+if(k&&GO[k]){document.getElementById('t').textContent=GO[k][0];document.getElementById('e').textContent=GO[k][1];var a=document.getElementById('a');a.href=GO[k][2];a.style.display='inline-block';location.replace(GO[k][2]);}
+else{document.getElementById('t').textContent='안내 페이지를 찾을 수 없어요';document.getElementById('e').textContent='Guide not found';}
+</script></body></html>
